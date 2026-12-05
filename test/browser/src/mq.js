@@ -43,6 +43,9 @@ describe('mq', function() {
       baseUrl: '../src',
       paths: {
         sinon: '../node_modules/sinon/pkg/sinon',
+        timers: '../test/empty-module',
+        'timers/promises': '../test/empty-module',
+        fs: '../test/empty-module',
         cleanup: '../test/cleanup'
       }
     });

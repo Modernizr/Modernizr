@@ -24,10 +24,11 @@ html
     script(src='../node_modules/jquery/dist/jquery.js')
     script(src='../node_modules/lodash/lodash.js')
     script(src='../node_modules/mocha/mocha.js')
-    script(src='../node_modules/chai/chai.js')
-    script.
-      var expect = chai.expect;
-    script(src = '../node_modules/ua-parser-js/src/ua-parser.js')
+    script(type='module').
+      import * as chai from '../node_modules/chai/index.js';
+      window.chai = chai;
+      window.expect = chai.expect;
+    script(src = '../node_modules/ua-parser-js/dist/ua-parser.min.js')
     script.
       window.onerror = function(err) {
         var uncaughtErr = describe('uncaught errors', function() {
