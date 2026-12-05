@@ -13,10 +13,11 @@ html
     script(src='../node_modules/jquery/dist/jquery.js')
     script(src='../node_modules/lodash/lodash.js')
     script(src='../node_modules/mocha/mocha.js')
-    script(src='../node_modules/chai/chai.js')
+    script(type='module').
+      import * as chai from '../node_modules/chai/index.js';
+      window.chai = chai;
+      window.expect = chai.expect;
     script(src='../node_modules/requirejs/require.js')
-    script.
-      var expect = chai.expect;
     script.
       mocha.setup('bdd').timeout(20000);
     each test in browserTests
