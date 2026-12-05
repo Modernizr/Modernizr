@@ -50,10 +50,10 @@
     "doctrine": "^3.0.0",
     "file": "^0.2.2",
     "lodash": "^4.18.1",
-    "markdown-it": "^14.3.3",
+    "markdown-it": "^15.0.3",
     "mkdirp": "^3.0.1",
     "requirejs": "^2.3.8",
-    "yargs": "^17.7.3"
+    "yargs": "^18.2.0"
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
@@ -103,7 +103,7 @@
     "update-license": "node scripts/generate-license.js && git add LICENSE"
   },
   "engines": {
-    "node": ">=16"
+    "node": ">=22.12.0"
   },
   "devEngines": {
     "runtime": {
