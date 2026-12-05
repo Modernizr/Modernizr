@@ -11,7 +11,7 @@ define(['ModernizrProto', 'testProps'], function(ModernizrProto, testProps) {
    * @function testProp
    * @param {string} prop - Name of the CSS property to check
    * @param {string} [value] - Name of the CSS value to check
-   * @param {boolean} [useValue] - Whether or not to check the value if @supports isn't supported
+   * @param {boolean} [useValue] - Whether or not to check the value if `@supports` isn't supported
    * @returns {boolean} an empty string if the property is supported, undefined if its unsupported
    * @example
    *

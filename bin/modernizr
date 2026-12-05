@@ -6,7 +6,8 @@ var _ = require('lodash');
 var path = require('path');
 var mkdirp = require('mkdirp');
 var Modernizr = require(path.resolve(__dirname + '/../lib/cli.js'));
-var yargs = require('yargs')
+var hideBin = require('yargs/helpers').hideBin;
+var yargs = require('yargs')(hideBin(process.argv))
   .options('h', {
     alias: 'help',
     describe: 'Print Help'

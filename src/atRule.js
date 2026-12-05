@@ -1,6 +1,6 @@
 define(['ModernizrProto', 'cssomPrefixes'], function(ModernizrProto, prefixes) {
   /**
-   * atRule returns a given CSS property at-rule (eg @keyframes), possibly in
+   * atRule returns a given CSS property at-rule (eg `@keyframes`), possibly in
    * some prefixed form, or false, in the case of an unsupported rule
    *
    * @memberOf Modernizr

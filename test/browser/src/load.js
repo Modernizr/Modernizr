@@ -1,7 +1,8 @@
 describe('load', function() {
   /*
     eslint no-unused-vars: ["error", {
-      "varsIgnorePattern": "load"
+      "varsIgnorePattern": "load",
+      "caughtErrors": "none"
     }]
   */
   var ModernizrProto;
