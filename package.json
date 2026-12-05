@@ -82,6 +82,11 @@
     "sinon": "^22.1.0",
     "ua-parser-js": "^2.0.10"
   },
+  "nyc": {
+    "include": [
+      "lib/**/*.js"
+    ]
+  },
   "scripts": {
     "--- DEFAULT SCRIPTS ---": "",
     "start": "gulp default",
