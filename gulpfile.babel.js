@@ -4,9 +4,9 @@ import gulp             from 'gulp';
 import connect          from 'gulp-connect';
 import eslint           from 'gulp-eslint';
 import pug              from 'gulp-pug';
-import del              from 'del';
+import { deleteAsync }  from 'del';
 import fs               from 'fs-extra';
-import globby           from 'globby';
+import { globbySync }   from 'globby';
 import Mocha            from 'mocha';
 import Mochaheadless    from 'mocha-headless-chrome';
 
@@ -14,16 +14,16 @@ import modernizr        from './lib/cli';
 import config           from './lib/config-all';
 
 const directories = {
-  browserTests: globby.sync([
+  browserTests: globbySync([
     'test/universal/**/*.js',
     'test/browser/**/*.js',
     '!test/browser/setup.js',
     '!test/browser/integration/*.js'
   ]),
-  integrationTests: globby.sync([
+  integrationTests: globbySync([
     'test/browser/integration/*.js'
   ]),
-  nodeTests: globby.sync([
+  nodeTests: globbySync([
     'test/universal/**/*.js',
     'test/node/**/*.js'
   ])
@@ -32,7 +32,7 @@ const directories = {
 let failures = 0;
 
 gulp.task('clean', () => {
-  return del([
+  return deleteAsync([
     'dist',
     'gh-pages',
     'test/coverage',
