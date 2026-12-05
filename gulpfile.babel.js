@@ -2,9 +2,9 @@
 
 import gulp             from 'gulp';
 import connect          from 'gulp-connect';
-import eslint           from 'gulp-eslint';
 import pug              from 'gulp-pug';
 import { deleteAsync }  from 'del';
+import { ESLint }       from 'eslint';
 import fs               from 'fs-extra';
 import { globbySync }   from 'globby';
 import Mocha            from 'mocha';
@@ -60,25 +60,23 @@ gulp.task('copy:gh-pages', () => {
     .pipe(gulp.dest('gh-pages/'))
 });
 
-gulp.task('eslint', () => {
-  return gulp.src([
-    ...directories.browserTests,
-    ...directories.integrationTests,
-    ...directories.nodeTests,
+gulp.task('eslint', async () => {
+  // Ignored files are configured in eslint.config.mjs
+  const eslint = new ESLint();
+  const results = await eslint.lintFiles([
     'feature-detects/**/*.js',
     'lib/*.js',
     'src/*.js',
-    'test/**/*.js',
-    '!src/html5shiv.js',
-    '!src/html5printshiv.js',
-    '!test/coverage/**/*.js'
-  ], { allowEmpty: true })
-    .pipe(eslint({
-      fix: true,
-      configFile: '.eslintrc'
-    }))
-    .pipe(eslint.format())
-    .pipe(eslint.failOnError());
+    'test/**/*.js'
+  ]);
+  const formatter = await eslint.loadFormatter('stylish');
+  const output = await formatter.format(results);
+  if (output) {
+    console.log(output);
+  }
+  if (ESLint.getErrorResults(results).length > 0) {
+    throw new Error('ESLint found errors');
+  }
 });
 
 gulp.task('generate', (done) => {

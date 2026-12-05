@@ -59,17 +59,18 @@
     "@babel/core": "^8.0.1",
     "@babel/preset-env": "^8.0.2",
     "@babel/register": "^8.1.5",
+    "@eslint/js": "^10.0.1",
     "auto-changelog": "^2.7.0",
     "chai": "^6.3.0",
     "del": "^9.0.1",
-    "eslint": "^8.57.1",
-    "eslint-plugin-jsdoc": "^50.8.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-jsdoc": "^65.7.2",
     "find-parent-dir": "^0.3.1",
     "fs-extra": "^11.4.1",
+    "globals": "^17.15.0",
     "globby": "^16.2.4",
     "gulp": "^5.0.1",
     "gulp-connect": "^5.7.0",
-    "gulp-eslint": "^6.0.0",
     "gulp-pug": "^5.0.0",
     "joi": "^18.3.2",
     "jquery": "^4.1.0",
@@ -125,10 +126,6 @@
     },
     "gulp-connect": {
       "send": "^0.19.2"
-    },
-    "gulp-eslint": {
-      "flatted": "^3.6.1",
-      "tmp": "^0.2.7"
     },
     "mocha": {
       "glob": "^14.0.7",

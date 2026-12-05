@@ -1,6 +1,7 @@
 define(function() {
   /**
    * is returns a boolean if the typeof an obj is exactly type.
+   *
    * @access private
    * @function
    * @param {*} obj - A thing we want to check the type of
