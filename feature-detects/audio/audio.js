@@ -47,8 +47,8 @@ define(['Modernizr', 'createElement'], function(Modernizr, createElement) {
       if (elem.canPlayType) {
         Modernizr.addTest('audio.ogg', elem.canPlayType('audio/ogg; codecs="vorbis"').replace(/^no$/, ''));
         Modernizr.addTest('audio.mp3', elem.canPlayType('audio/mpeg; codecs="mp3"').replace(/^no$/, ''));
-        Modernizr.addTest('audio.opus', elem.canPlayType('audio/ogg; codecs="opus"') ||
-          elem.canPlayType('audio/webm; codecs="opus"').replace(/^no$/, ''));
+        Modernizr.addTest('audio.opus', (elem.canPlayType('audio/ogg; codecs="opus"') ||
+          elem.canPlayType('audio/webm; codecs="opus"')).replace(/^no$/, ''));
         Modernizr.addTest('audio.wav', elem.canPlayType('audio/wav; codecs="1"').replace(/^no$/, ''));
         Modernizr.addTest('audio.m4a', (elem.canPlayType('audio/x-m4a;') ||
           elem.canPlayType('audio/aac;')).replace(/^no$/, ''));
