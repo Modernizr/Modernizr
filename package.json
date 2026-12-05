@@ -50,7 +50,7 @@
     "doctrine": "^3.0.0",
     "file": "^0.2.2",
     "lodash": "^4.18.1",
-    "markdown-it": "^15.0.3",
+    "markdown-it": "^14.3.3",
     "mkdirp": "^3.0.1",
     "requirejs": "^2.3.8",
     "yargs": "^17.7.3"
@@ -104,6 +104,13 @@
   },
   "engines": {
     "node": ">=16"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^22.22.2 || >=24.15.0",
+      "onFail": "warn"
+    }
   },
   "files": [
     "LICENSE",
