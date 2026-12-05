@@ -92,7 +92,9 @@ gulp.task('generate', (done) => {
 gulp.task('mocha:browser', (done) => {
   const options = {
     reporter: 'dot',
-    timeout: 5000,
+    // covers the whole page run; sinon's large AMD bundle is loaded by several
+    // test contexts, which is slow on the macOS and Windows CI runners
+    timeout: 60000,
     args: ['disable-web-security', 'no-sandbox', 'disable-setuid-sandbox']
   };
   Mochaheadless.runner({
