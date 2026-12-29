@@ -107,6 +107,7 @@ window.caniusecb = function(caniuse) {
       intersectionobserver: 'intersectionobserver',
       intl: 'internationalization',
       jpeg2000: 'jpeg2000',
+      jpegxl: 'jpegxl',
       jpegxr: 'jpegxr',
       json: 'json',
       lastchild: 'css-sel3',
