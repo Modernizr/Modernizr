@@ -57,7 +57,8 @@ define(['Modernizr', 'createElement'], function(Modernizr, createElement) {
         Modernizr.addTest('video.webm', elem.canPlayType('video/webm; codecs="vp8, vorbis"').replace(/^no$/, ''));
         Modernizr.addTest('video.vp9', elem.canPlayType('video/webm; codecs="vp9"').replace(/^no$/, ''));
         Modernizr.addTest('video.hls', elem.canPlayType('application/x-mpegURL; codecs="avc1.42E01E"').replace(/^no$/, ''));
-        Modernizr.addTest('video.av1', elem.canPlayType('video/mp4; codecs="av01"').replace(/^no$/, ''));
+        // Probe the AV1 Main profile at level 2.0, Main tier, 8-bit.
+        Modernizr.addTest('video.av1', elem.canPlayType('video/mp4; codecs="av01.0.00M.08"').replace(/^no$/, ''));
       }
     } catch (e) {}
   })();
