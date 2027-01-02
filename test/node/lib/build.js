@@ -9,6 +9,23 @@ describe('cli/build', function() {
     expect(function() {build();}).to.not.throw();
   });
 
+  it('should not change the supplied config', function(done) {
+    var config = {'feature-detects': ['css/boxsizing']};
+    build(config, function() {
+      expect(config).to.deep.equal({'feature-detects': ['css/boxsizing']});
+      done();
+    });
+  });
+
+  it('should not leak config values into other objects', function(done) {
+    build(JSON.parse('{"__proto__": {"modernizrPolluted": true}}'), function() {
+      var polluted = {}.modernizrPolluted;
+      delete Object.prototype.modernizrPolluted;
+      expect(polluted).to.equal(undefined);
+      done();
+    });
+  });
+
   describe('custom builds', function(done) {
 
     it('should build without errors when using a custom build', function() {

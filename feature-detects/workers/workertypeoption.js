@@ -16,27 +16,29 @@
 Detect working status of all Workeroptions
 https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker
 */
-define(['Modernizr'], function (Modernizr) {
-    Modernizr.addTest("workertypeoption", function () {
-        if ('Worker' in window) {
-            var isTypeOptionSupported = false,
-                textTypeOption = {
-                    get type() {
-                        isTypeOptionSupported = true;
-                        return "module"
-                    }
-                },
-                scriptText = `var message='hello'`,
-                blob = new Blob([scriptText], { type: 'text/javascript' }),
-                url = URL.createObjectURL(blob)
-            try {
-                new Worker(url, textTypeOption).terminate();
-                return isTypeOptionSupported;
-            } catch (err) {
-                return false;
-            }
-        } else {
-            return false;
+define(['Modernizr'], function(Modernizr) {
+  Modernizr.addTest('workertypeoption', function() {
+    if (!('Worker' in window)) {
+      return false;
+    }
+
+    var isTypeOptionSupported = false;
+
+    try {
+      // Browsers that support the option read it when creating the worker
+      var options = Object.defineProperty({}, 'type', {
+        get: function() {
+          isTypeOptionSupported = true;
+          return 'module';
         }
-    });
+      });
+      var blob = new Blob(['var message=\'hello\''], {type: 'text/javascript'});
+      var url = URL.createObjectURL(blob);
+
+      new Worker(url, options).terminate();
+      return isTypeOptionSupported;
+    } catch (e) {
+      return false;
+    }
+  });
 });
