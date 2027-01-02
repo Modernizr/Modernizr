@@ -29,6 +29,18 @@ describe('cli/legacy-detects', function() {
     });
   });
 
+  it('registers as an AMD module when loaded by the website builder', function() {
+    // needs its own process, as the module looks for a global `define`
+    var script = 'global.define = function(factory) {' +
+      'console.log(factory().resolve(["inputtypes"]).join());' +
+      '};' +
+      'global.define.amd = {};' +
+      'require(' + JSON.stringify(path.join(root, 'lib/legacy-detects')) + ');';
+    var result = cp.spawnSync(process.execPath, ['-e', script], {encoding: 'utf8'});
+    expect(result.stderr).to.equal('');
+    expect(result.stdout.trim()).to.equal('input/inputtypes');
+  });
+
   describe('resolve', function() {
     it('leaves current and unknown paths alone', function() {
       var detects = ['css/boxsizing', 'test/input/inputtypes', 'does/not/exist'];
