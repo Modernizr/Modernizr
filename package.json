@@ -140,15 +140,15 @@
       "send": "^0.19.2"
     },
     "mocha": {
-      "glob": "^14.0.7",
-      "minimatch": "^11.0.10"
+      "glob": "^15.0.21",
+      "minimatch": "^11.0.31"
     },
     "nyc": {
-      "glob": "^14.0.7",
-      "minimatch": "^11.0.10"
+      "glob": "^15.0.21",
+      "minimatch": "^11.0.31"
     },
     "@babel/register": {
-      "glob": "^14.0.7"
+      "glob": "^15.0.21"
     }
   }
 }
