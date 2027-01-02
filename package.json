@@ -68,7 +68,7 @@
     "find-parent-dir": "^0.3.1",
     "fs-extra": "^11.4.1",
     "globals": "^17.15.1",
-    "globby": "^16.2.4",
+    "globby": "^17.0.0",
     "gulp": "^5.0.1",
     "gulp-connect": "^5.7.0",
     "gulp-pug": "^5.0.0",
