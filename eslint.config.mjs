@@ -43,8 +43,6 @@ export default [
       'jsdoc/no-defaults': 'off',
       'jsdoc/reject-any-type': 'off',
       'jsdoc/reject-function-type': 'off',
-      // Redundant `!!` in conditions are cleaned up in a follow-up PR
-      'no-extra-boolean-cast': 'off',
       'getter-return': ['error', {allowImplicit: true}],
       'jsdoc/check-tag-names': ['error', {definedTags: ['memberOf', 'optionName', 'optionProp']}],
       'jsdoc/require-jsdoc': 'off',
