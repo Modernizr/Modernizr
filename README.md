@@ -36,19 +36,20 @@ Modernizr tests which native CSS3 and HTML5 features are available in the curren
 
   - `class` to `es6class` to keep in line with the rest of the es-tests
 
-- Following tests got moved in subdirectories:
+- Following tests got moved in subdirectories. Configs using the old paths still build, but print a warning. The old paths will stop working in v5:
 
-  - `cookies`, `indexeddb`, `indexedblob`, `quota-management-api`, `userdata` moved into the storage subdirectory
+  - `cookies`, `indexeddb`, `indexeddbblob`, `quota-management-api`, `userdata` moved into the storage subdirectory
   - `audio` moved into the audio subdirectory
   - `battery` moved into the battery subdirectory
-  - `canvas`, `canvastext` moved into the canvas subdirectory
+  - `canvas`, `canvastext` moved into the canvas subdirectory, with `canvastext` now being `canvas/text`
   - `customevent`, `eventlistener`, `forcetouch`, `hashchange`, `pointerevents`, `proximity` moved into the event subdirectory
-  - `exiforientation` moved into the image subdirectory
-  - `capture`, `fileinput`, `fileinputdirectory`, `formatattribute`, `input`, `inputnumber-l10n`, `inputsearchevent`, `inputtypes`, `placeholder`, `requestautocomplete`, `validation` moved into the input subdirectory
+  - `exif-orientation` moved into the img subdirectory
+  - `capture`, `fileinput`, `fileinputdirectory`, `formattribute`, `input`, `inputnumber-l10n`, `inputsearchevent`, `inputtypes`, `placeholder`, `requestautocomplete`, `validation` moved into the input subdirectory
   - `svg` moved into the svg subdirectory
+  - `video` moved into the video subdirectory
   - `webgl` moved into the webgl subdirectory
 
-- Following tests got removed:
+- Following tests got removed. Builds that still request them fail with a message naming the alternative, if there is one:
 
   - `touchevents`: [discussion](https://github.com/Modernizr/Modernizr/pull/2432)
   - `unicode`: [discussion](https://github.com/Modernizr/Modernizr/issues/2468)
