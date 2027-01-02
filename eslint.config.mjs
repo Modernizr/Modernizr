@@ -60,6 +60,16 @@ export default [
     }
   },
   {
+    // These end up in the builds as they are, so a single piece of newer syntax
+    // stops the whole file from parsing in older browsers
+    files: ['feature-detects/**/*.js', 'src/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 5,
+      // Newer globals are fine, detects check for them at runtime
+      globals: globals.es2015
+    }
+  },
+  {
     files: ['lib/**/*.js', 'test/node/**/*.js'],
     languageOptions: {
       sourceType: 'commonjs'
